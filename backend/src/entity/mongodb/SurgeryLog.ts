@@ -1,16 +1,16 @@
 import {
-	Entity,
-	ObjectIdColumn,
-	ObjectId,
 	Column,
-	Index,
-	VersionColumn,
-	UpdateDateColumn,
 	CreateDateColumn,
+	Entity,
+	Index,
+	ObjectId,
+	ObjectIdColumn,
+	UpdateDateColumn,
+	VersionColumn,
 } from "typeorm";
-import { PatientDetails } from "../sub entity/PatientDetails.js";
-import { DoctorsTeam } from "../sub entity/DoctorsTeam.js";
 import { STATUS } from "../../utils/dataTypes.js";
+import { DoctorsTeam } from "../sub entity/DoctorsTeam.js";
+import { PatientDetails } from "../sub entity/PatientDetails.js";
 import { TrainingCredit } from "../sub entity/TrainingCredit.js";
 
 @Entity()
@@ -29,6 +29,7 @@ export class SurgeryLog {
 	doctorsTeam: DoctorsTeam[];
 
 	@Column({ type: "date" })
+	@Index()
 	date: Date;
 
 	@Column({ type: "string" })
@@ -50,9 +51,11 @@ export class SurgeryLog {
 	bloodProductsUsed: string;
 
 	@Column({ type: "string" })
+	@Index()
 	cptCode: string;
 
 	@Column({ type: "string" })
+	@Index()
 	icdCode: string;
 
 	@Column({ type: "int" })

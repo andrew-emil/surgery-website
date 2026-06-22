@@ -1,25 +1,23 @@
-FROM node:18-alpine
+FROM node:24-alpine
 
+# Set working directory
 WORKDIR /app
 
-COPY package.json .
+# Copy package files first to leverage Docker layer caching
+COPY package*.json ./
 
+# Install dependencies
 RUN npm install
 
+# Copy the rest of the application code
 COPY . .
 
+# Expose the application port
 EXPOSE 4000
 
+# Set default environment variables (avoid hardcoding sensitive data like passwords/URIs here)
 ENV PORT=4000 \
-    DB_HOST=mysql \
-    DB_PORT=3306 \
-    DB_USER=root \
-    DB_PASSWORD= \
-    DB_NAME=surgical_logbook_ms \
-    MONGO_URI=mongodb+srv://andrewemil343:EttmElMfGDYqvjzz@surgeries.hdgaj.mongodb.net/surgical_logbook?retryWrites=true&w=majority&appName=surgeries\
-    salt_rounds=10 \
-    environment=development \
-    EMAIL_USER=e9181d06f3d6a7 \
-    JWT_SECRET=mySecret1243
+    NODE_ENV=development
 
-CMD ["npm", "run", "dev"]
+# Default command for production (can be overridden in docker-compose.yml)
+CMD ["npm", "start"]

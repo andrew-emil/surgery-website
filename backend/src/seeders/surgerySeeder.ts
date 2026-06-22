@@ -136,6 +136,9 @@ export const seedSurgeries = async () => {
 			"Blood pressure instability",
 		];
 
+		const realisticCptCodes = ["10021", "11042", "29881", "43239", "45378", "47562", "49505"];
+		const realisticIcdCodes = ["A09", "B34.9", "E11.9", "I10", "J06.9", "J45.909", "K21.9"];
+
 		// Create surgeries across last 6 months
 		const today = new Date();
 		const sixMonthsAgo = new Date(today.getFullYear(), today.getMonth() - 6, 1);
@@ -177,13 +180,13 @@ export const seedSurgeries = async () => {
 				// Create MongoDB SurgeryLog record
 				const surgeryLog = new SurgeryLog();
 				surgeryLog.surgeryId = surgery.id;
-				surgeryLog.leadSurgeon = users[0].id;
+				surgeryLog.leadSurgeon = users[0].id.toString();
 				surgeryLog.slots = Math.floor(Math.random() * 3) + 1;
 				surgeryLog.status = STATUS.COMPLETED; // All historical surgeries are completed
 				surgeryLog.date = surgeryDate;
 				surgeryLog.time = `${Math.floor(Math.random() * 8) + 8}:00`; // Random time between 8:00 and 16:00
-				surgeryLog.cptCode = "12345";
-				surgeryLog.icdCode = "A123";
+				surgeryLog.cptCode = realisticCptCodes[Math.floor(Math.random() * realisticCptCodes.length)];
+				surgeryLog.icdCode = realisticIcdCodes[Math.floor(Math.random() * realisticIcdCodes.length)];
 
 				// Add patient details
 				surgeryLog.patient_details = new PatientDetails(
@@ -196,7 +199,7 @@ export const seedSurgeries = async () => {
 				const doctorsTeam = users.map(
 					(user, index) =>
 						new DoctorsTeam(
-							user.id,
+							user.id.toString(),
 							index + 1,
 							PARTICIPATION_STATUS.APPROVED,
 							"Sample notes"
@@ -211,7 +214,7 @@ export const seedSurgeries = async () => {
 							userId: d.doctorId,
 							roleId: d.roleId,
 						})),
-						users[0].id
+						users[0].id.toString()
 					);
 
 				await surgeryLogsRepo.save(surgeryLog);

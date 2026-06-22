@@ -1,4 +1,3 @@
-import { getCookie } from "cookies-next";
 import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { userRepo } from "../config/repositories.js";
@@ -10,7 +9,7 @@ export const authMiddleware = async (
 	res: Response,
 	next: NextFunction
 ) => {
-	const token = await getCookie("ACCESS_TOKEN", { req, res });
+	const token = req.cookies?.ACCESS_TOKEN || req.headers.authorization?.split(" ")[1];
 
 	if (!token) throw Error("Unauthorized");
 

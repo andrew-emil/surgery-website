@@ -20,11 +20,11 @@ import { UserProgress } from "../entity/sql/UserProgress.js";
 import { SurgicalRole } from "../entity/sql/SurgicalRoles.js";
 
 export const AppDataSource = new DataSource({
-	type: "mysql",
-	host: "mysql",
-	port: 3306,
-	username: "root",
-	password: "",
+	type: "postgres",
+	host: process.env.DB_HOST || "localhost",
+	port: parseInt(process.env.DB_PORT || "5432", 10),
+	username: process.env.DB_USER || "postgres",
+	password: process.env.DB_PASSWORD || "password",
 	database: process.env.DB_NAME,
 	synchronize: true,
 	logging: false,

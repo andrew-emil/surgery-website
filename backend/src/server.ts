@@ -32,7 +32,9 @@ import { initializeCronJobs } from "./utils/cronJobs.js";
 import { notFoundHandler } from "./handlers/notFoundHandler.js";
 import surgicalRoleRoutes from "./modules/surgicalRole/surgicalRole.routes.js";
 import { seedSurgeries } from "./seeders/surgerySeeder.js";
+import { adminSeeder } from "./seeders/adminSeeder.js";
 import procedureTypeRoutes from "./modules/procedure-type/procedureType.routes.js";
+import helmet from "helmet";
 
 config({ path: "./.env" });
 const app: Application = express();
@@ -55,6 +57,7 @@ io.on("connection", (socket) => {
 });
 
 app.use(express.json());
+app.use(helmet());
 app.use(
 	morgan("dev", {
 		stream: {
@@ -93,7 +96,7 @@ const startServer = async () => {
 		await AppDataSource.initialize();
 		await AppDataSource.synchronize();
 		initializeSQLRepositories();
-		logger.info("Connected to MySQL database");
+		logger.info("Connected to PostgreSQL database");
 
 		await MongoDataSource.initialize();
 		initializeMongoRepositories();
@@ -104,12 +107,13 @@ const startServer = async () => {
 		await initializeCronJobs();
 		logger.info("Cron jobs initialized");
 
-		// console.log("Running seeders...");
+		logger.info("Running seeders...");
 
 		// Run seeders
-		// await seedSurgeries();
+		await adminSeeder();
+		await seedSurgeries();
 
-		// console.log("All seeders completed successfully!");
+		logger.info("All seeders completed successfully!");
 
 		server.listen(port, () => {
 			logger.info(`app listening on port: ${port}`);

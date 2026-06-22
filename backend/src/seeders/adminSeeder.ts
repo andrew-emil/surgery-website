@@ -32,6 +32,7 @@ export async function adminSeeder() {
 	const adminUser = userRepo.create({
 		first_name: "Andrew",
 		last_name: "Emil",
+		email: "admin@example.com",
 		password_hash: passwordHash,
 		phone_number: "+201204936350",
 		role: adminRole,

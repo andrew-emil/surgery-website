@@ -1,44 +1,40 @@
 services:
   app:
     build: .
+    restart: unless-stopped
     ports:
       - "4000:4000"
     depends_on:
-      mysql:
+      postgres:
         condition: service_healthy
       mongo:
         condition: service_healthy
+    # Load environment variables from .env file for secrets
+    env_file: .env
     environment:
-      PORT: "4000"
-      DB_NAME: "surgical_logbook_ms"
-      DB_HOST: "mysql"
-      DB_PORT: "3306"
-      DB_USER: "root"
-      MONGO_URI: "mongodb://mongo:27017/surgical_logbook"
-      DB_PASSWORD: ""
-      salt_rounds: "10"
-      environment: "development"
-      EMAIL_USER: "e9181d06f3d6a7"
-      JWT_SECRET: "mySecret1243"
+      # Override connection settings for the Docker network
+      DB_HOST: "postgres"
     volumes:
       - .:/app
       - /app/node_modules
     command: npm run dev
 
-  mysql:
-    image: mysql:latest
+  postgres:
+    image: postgres:15-alpine
     restart: always
     environment:
-      MYSQL_DATABASE: "surgical_logbook_ms"
-      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "3306:3306"
+      - "5432:5432"
     volumes:
-      - mysql_data:/var/lib/mysql
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
+      interval: 10s
       timeout: 5s
-      retries: 10
+      retries: 5
 
   mongo:
     image: mongo:latest
@@ -54,5 +50,5 @@ services:
       retries: 5
 
 volumes:
-  mysql_data:
+  postgres_data:
   mongo_data:

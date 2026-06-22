@@ -34,7 +34,7 @@ export class User {
 	@Column({ length: 20, type: "varchar", unique: true })
 	phone_number: string;
 
-	@Column({ type: "blob", nullable: true })
+	@Column({ type: "bytea", nullable: true })
 	picture: Buffer;
 
 	@ManyToOne(() => Role, (role) => role.users, {
