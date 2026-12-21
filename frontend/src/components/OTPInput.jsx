@@ -1,7 +1,7 @@
 import * as React from "react";
 import PropTypes from "prop-types";
-import { Input as BaseInput } from "@mui/base/Input";
-import { Box, styled } from "@mui/system";
+import { Box } from "@mui/material";
+import { styled } from "@mui/material/styles";
 
 function OTP({ separator, length, value, onChange }) {
   const inputRefs = React.useRef(new Array(length).fill(null));
@@ -132,23 +132,16 @@ function OTP({ separator, length, value, onChange }) {
     <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
       {new Array(length).fill(null).map((_, index) => (
         <React.Fragment key={index}>
-          <BaseInput
-            slots={{
-              input: InputElement,
-            }}
+          <InputElement
             aria-label={`Digit ${index + 1} of OTP`}
-            slotProps={{
-              input: {
-                ref: (ele) => {
-                  inputRefs.current[index] = ele;
-                },
-                onKeyDown: (event) => handleKeyDown(event, index),
-                onChange: (event) => handleChange(event, index),
-                onClick: (event) => handleClick(event, index),
-                onPaste: (event) => handlePaste(event, index),
-                value: value[index] ?? "",
-              },
+            ref={(ele) => {
+              inputRefs.current[index] = ele;
             }}
+            onKeyDown={(event) => handleKeyDown(event, index)}
+            onChange={(event) => handleChange(event, index)}
+            onClick={(event) => handleClick(event, index)}
+            onPaste={(event) => handlePaste(event, index)}
+            value={value?.[index] ?? ""}
           />
           {index === length - 1 ? null : separator}
         </React.Fragment>

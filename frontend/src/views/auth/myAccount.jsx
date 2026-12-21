@@ -29,8 +29,6 @@ import { convertImage } from "../../utils/convertImage";
 import { getFieldError } from "../../utils/getFieldError";
 import FeedbackForm from "./../../components/FeedbackForm";
 
-import "../../main.css";
-
 export default function MyAccount() {
 	const { setToken } = useStateContext();
 	const { userData, progress } = useLoaderData();

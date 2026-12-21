@@ -3,8 +3,9 @@ import {
 	FormCard,
 	FormContainer,
 	FormTextField,
-	FormButton
-} from "../components/StyledComponents";
+	FormButton,
+	FormTitle,
+} from "../../components/StyledComponents";
 import {
 	Alert,
 	AlertTitle,
@@ -13,9 +14,8 @@ import {
 	Select,
 	FormControl
 } from "@mui/material";
-import axiosClient from "../axiosClient";
+import axiosClient from "../../axiosClient";
 import { useLocation } from "react-router";
-import { FormTitle } from '../../components/StyledComponents';
 
 const category = {
 	PS: "supervised",

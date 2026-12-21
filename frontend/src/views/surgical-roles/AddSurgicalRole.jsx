@@ -7,7 +7,7 @@ import {
 	FormContainer,
 	FormTextField,
 	FormTitle,
-} from "../components/StyledComponents";
+} from "../../components/StyledComponents";
 
 const AddSurgicalRole = () => {
 	const nameRef = useRef();

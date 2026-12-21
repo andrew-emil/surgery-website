@@ -12,9 +12,9 @@ import {
 	FormCard,
 	FormContainer,
 	FormTextField,
-} from "../components/StyledComponents";
+} from "../../components/StyledComponents";
 import { Navigate, useLocation } from "react-router";
-import axiosClient from "../axiosClient";
+import axiosClient from "../../axiosClient";
 
 const OUTCOME = {
 	SUCCESS: "success",

@@ -5,7 +5,7 @@ import {
 	FormTextField,
 	FormButton,
 	FormTitle,
-} from "../components/StyledComponents";
+} from "../../components/StyledComponents";
 import {
 	Alert,
 	AlertTitle,
@@ -14,7 +14,7 @@ import {
 	Select,
 	FormControl,
 } from "@mui/material";
-import axiosClient from "../axiosClient";
+import axiosClient from "../../axiosClient";
 
 const category = {
 	PS: "supervised",

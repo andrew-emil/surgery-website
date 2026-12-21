@@ -159,6 +159,7 @@ export class UserService {
 		return { success: true, token };
 	}
 
+	// OTP verify
 	async verify2FA(email: string, otp: string) {
 		const user = await this.userRepo.findOne({
 			where: { email },
